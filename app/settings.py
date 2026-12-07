@@ -8,6 +8,7 @@ ENV_FILE_PATH = ROOT_DIR / ".env"
 class Settings(BaseSettings):
 
     database_url: str
+    test_database_url: str
     sync_database_url: str
     redis_url: str
 

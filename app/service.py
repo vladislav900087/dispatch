@@ -19,7 +19,7 @@ class EventService:
         await self.db.commit()
         await self.db.refresh(event)
 
-        deliver_webhook.delay(event.id)
+        deliver_webhook.delay(str(event.id))
 
         return event
 

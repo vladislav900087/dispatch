@@ -1,6 +1,8 @@
 import pytest
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 from sqlalchemy.pool import NullPool
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
 from app.settings import settings
 from app.database import Base
 from app.models import Event
@@ -8,9 +10,13 @@ from httpx import AsyncClient, ASGITransport
 from app.main import app
 from app.dependencies import get_session
 
-
+# async session setup
 test_engine = create_async_engine(settings.test_database_url, poolclass=NullPool)
 TestSessionFactory = async_sessionmaker(test_engine, expire_on_commit=False)
+
+# sync session setup
+sync_test_engine = create_engine(settings.sync_database_url, poolclass=NullPool)
+SyncTestSessionFactory = sessionmaker(sync_test_engine)
 
 
 @pytest.fixture
